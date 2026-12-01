@@ -1,0 +1,416 @@
+@model MantenimientosDeAutos.Models.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Panel de Administración";
+}
+
+<!-- Encabezado Admin -->
+<div class="card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+  <div>
+    <h1 style="color: var(--color-primario); font-size: 1.4rem; margin-bottom: 4px;">
+      Panel de Administración - <span>@User.Identity?.Name</span>
+    </h1>
+    <p style="color: var(--color-texto-secundario); font-size: 13px;">
+      Control operativo de órdenes de mantenimiento, emisión de presupuestos y gestión de usuarios.
+    </p>
+  </div>
+  <div>
+    <button type="button" onclick="document.getElementById('modal-nuevo-cliente').style.display='flex'" class="btn btn-primary">+ Nuevo Cliente Manual</button>
+  </div>
+</div>
+
+<!-- Métricas Generales del Taller -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div style="font-size: 12px; color: var(--color-texto-secundario); margin-bottom: 4px;">Clientes Registrados</div>
+    <div style="font-size: 24px; font-weight: 700; color: var(--color-primario);">@Model.TotalClientes</div>
+  </div>
+  <div class="stat-card">
+    <div style="font-size: 12px; color: var(--color-texto-secundario); margin-bottom: 4px;">Total Vehículos</div>
+    <div style="font-size: 24px; font-weight: 700; color: #4F46E5;">@Model.TotalVehiculos</div>
+  </div>
+  <div class="stat-card">
+    <div style="font-size: 12px; color: var(--color-texto-secundario); margin-bottom: 4px;">Total Órdenes</div>
+    <div style="font-size: 24px; font-weight: 700; color: var(--color-primario);">@Model.TotalOrdenes</div>
+  </div>
+  <div class="stat-card">
+    <div style="font-size: 12px; color: var(--color-texto-secundario); margin-bottom: 4px;">Pendientes</div>
+    <div style="font-size: 24px; font-weight: 700; color: #D97706;">@Model.OrdenesPendientes</div>
+  </div>
+  <div class="stat-card">
+    <div style="font-size: 12px; color: var(--color-texto-secundario); margin-bottom: 4px;">En Proceso</div>
+    <div style="font-size: 24px; font-weight: 700; color: var(--color-primario);">@Model.OrdenesProceso</div>
+  </div>
+  <div class="stat-card">
+    <div style="font-size: 12px; color: var(--color-texto-secundario); margin-bottom: 4px;">Finalizados</div>
+    <div style="font-size: 24px; font-weight: 700; color: var(--color-exito);">@Model.OrdenesFinalizadas</div>
+  </div>
+</div>
+
+<!-- Pestañas de Navegación del Administrador -->
+<div class="tabs-nav" style="display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid var(--color-borde); padding-bottom: 10px; flex-wrap: wrap;">
+  <button type="button" id="btn-tab-pedidos" class="tab-btn active" onclick="mostrarPestanaAdmin('tab-admin-pedidos', this)" style="padding: 8px 16px; border: 1px solid var(--color-primario); background: var(--color-primario); color: #fff; border-radius: 4px; cursor: pointer; font-weight: 600;">
+    1. Gestión de Órdenes y Presupuestos (@Model.Ordenes.Count)
+  </button>
+  <button type="button" id="btn-tab-clientes" class="tab-btn" onclick="mostrarPestanaAdmin('tab-admin-clientes', this)" style="padding: 8px 16px; border: 1px solid var(--color-borde); background: #fff; color: var(--color-texto); border-radius: 4px; cursor: pointer; font-weight: 600;">
+    2. Directorio de Usuarios y Cuentas (@Model.Usuarios.Count)
+  </button>
+</div>
+
+<!-- PESTAÑA 1: GESTIÓN DE ÓRDENES Y PRESUPUESTOS -->
+<div id="tab-admin-pedidos" class="tab-content-admin" style="display: block;">
+  <div class="card">
+    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
+      <h2 class="card-title" style="font-size: 1.15rem; color: var(--color-primario);">Listado de Órdenes de Mantenimiento</h2>
+      <input type="text" id="filtro-pedidos" placeholder="Buscar orden o cliente..." onkeyup="filtrarTabla('filtro-pedidos', 'tabla-pedidos-body')" class="form-control" style="max-width: 260px; padding: 6px 12px;" />
+    </div>
+
+    <div class="table-responsive" style="overflow-x: auto;">
+      <table class="data-table" style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background-color: #F8FAFC;">
+            <th>N° Orden</th>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>Vehículo</th>
+            <th>Servicios Requeridos</th>
+            <th>Estado</th>
+            <th>Presupuesto</th>
+            <th style="text-align: center;">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-pedidos-body">
+          @if (!Model.Ordenes.Any())
+          {
+            <tr>
+              <td colspan="8" style="text-align: center; padding: 20px; color: var(--color-texto-secundario);">
+                No hay órdenes de mantenimiento registradas actualmente.
+              </td>
+            </tr>
+          }
+          @foreach (var orden in Model.Ordenes)
+          {
+            <tr>
+              <td><strong style="color: var(--color-primario);">@orden.CodigoOrden</strong></td>
+              <td style="font-size: 13px;">@orden.FechaIngreso.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+              <td>
+                <strong>@orden.ClienteNombre</strong><br />
+                <span style="font-size: 11px; color: var(--color-texto-secundario);">CI: @orden.ClienteCedula | Tel: @orden.ClienteTelefono</span>
+              </td>
+              <td style="font-size: 13px;">
+                @(string.IsNullOrEmpty(orden.VehiculoTexto) ? "-" : orden.VehiculoTexto)
+              </td>
+              <td style="font-size: 13px; max-width: 220px;">
+                @orden.ServiciosSolicitados
+                @if (!string.IsNullOrEmpty(orden.ObservacionesTaller))
+                {
+                  <div style="font-size: 11px; color: #475569; background: #F1F5F9; padding: 4px 6px; border-radius: 4px; margin-top: 4px;">
+                    <strong>Nota:</strong> @orden.ObservacionesTaller
+                  </div>
+                }
+              </td>
+              <td>
+                @if (orden.Estado == "Finalizado")
+                {
+                  <span class="badge-status badge-active">Finalizado</span>
+                }
+                else if (orden.Estado == "En Proceso" || orden.Estado == "En proceso")
+                {
+                  <span class="badge-status" style="background-color: #DBEAFE; color: #1E40AF;">En Proceso</span>
+                }
+                else if (orden.Estado == "Cancelado")
+                {
+                  <span class="badge-status badge-inactive">Cancelado</span>
+                }
+                else
+                {
+                  <span class="badge-status" style="background-color: #FEF3C7; color: #B45309;">Pendiente</span>
+                }
+              </td>
+              <td style="font-weight: 700; color: var(--color-primario);">
+                $@orden.Presupuesto.ToString("F2")
+              </td>
+              <td style="text-align: center;">
+                <div style="display: flex; gap: 4px; justify-content: center; flex-wrap: wrap;">
+                  <button type="button" 
+                          class="btn btn-outline btn-sm btn-modal-estado" 
+                          data-id="@orden.Id" 
+                          data-codigo="@orden.CodigoOrden" 
+                          data-estado="@orden.Estado" 
+                          data-obs="@(orden.ObservacionesTaller ?? "")"
+                          style="padding: 3px 8px; font-size: 12px;">
+                    Estado
+                  </button>
+                  <button type="button" 
+                          class="btn btn-outline btn-sm btn-modal-pres" 
+                          data-id="@orden.Id" 
+                          data-codigo="@orden.CodigoOrden" 
+                          data-vehiculo="@(orden.VehiculoTexto ?? "")" 
+                          data-presupuesto="@orden.Presupuesto.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)"
+                          style="padding: 3px 8px; font-size: 12px; color: #0284C7; border-color: #BAE6FD;">
+                    Presupuesto
+                  </button>
+                  <form asp-action="EliminarOrden" method="post" style="display:inline;" onsubmit="return confirm('¿Está seguro de eliminar la orden #@orden.CodigoOrden?');">
+                    <input type="hidden" name="id" value="@orden.Id" />
+                    <button type="submit" class="btn btn-outline btn-sm" style="padding: 3px 8px; font-size: 12px; color: var(--color-peligro); border-color: #FECACA;">
+                      Eliminar
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- PESTAÑA 2: DIRECTORIO DE USUARIOS Y ROLES -->
+<div id="tab-admin-clientes" class="tab-content-admin" style="display: none;">
+  <div class="card">
+    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
+      <h2 class="card-title" style="font-size: 1.15rem; color: var(--color-primario);">Directorio de Usuarios Registrados</h2>
+      <input type="text" id="filtro-usuarios" placeholder="Buscar por nombre o correo..." onkeyup="filtrarTabla('filtro-usuarios', 'tabla-usuarios-body')" class="form-control" style="max-width: 260px; padding: 6px 12px;" />
+    </div>
+
+    <div class="table-responsive" style="overflow-x: auto;">
+      <table class="data-table" style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background-color: #F8FAFC;">
+            <th>Cédula</th>
+            <th>Nombre y Apellido</th>
+            <th>Correo Electrónico</th>
+            <th>Teléfono</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-usuarios-body">
+          @foreach (var user in Model.Usuarios)
+          {
+            <tr>
+              <td><code>@user.Cedula</code></td>
+              <td><strong>@user.NombreCompleto</strong></td>
+              <td>@user.Email</td>
+              <td>@(string.IsNullOrEmpty(user.Telefono) ? "-" : user.Telefono)</td>
+              <td>
+                <span class="nav-badge @(user.Rol == "Administrador" ? "admin-badge" : "client-badge")">
+                  @user.Rol
+                </span>
+              </td>
+              <td>
+                @if (user.EstaActivo)
+                {
+                  <span class="badge-status badge-active">Activo</span>
+                }
+                else
+                {
+                  <span class="badge-status badge-inactive">Inactivo</span>
+                }
+
+                @if (user.IsLockedOut)
+                {
+                  <span class="badge-status badge-inactive" style="display:block; margin-top: 4px;">Bloqueado</span>
+                }
+              </td>
+              <td>
+                <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+                  <!-- Toggle Activo / Inactivo -->
+                  <form asp-action="ToggleStatus" method="post" style="display:inline;">
+                    <input type="hidden" name="id" value="@user.Id" />
+                    <button type="submit" 
+                            class="btn btn-outline btn-sm" 
+                            style="padding: 3px 8px; font-size: 12px; @(user.EstaActivo ? "color: var(--color-peligro); border-color: #FCA5A5;" : "color: var(--color-exito); border-color: #86EFAC;")"
+                            onclick="return confirm('¿Desea cambiar el estado de este usuario?');">
+                      @(user.EstaActivo ? "Deshabilitar" : "Habilitar")
+                    </button>
+                  </form>
+
+                  <!-- Cambio de Rol -->
+                  <form asp-action="ChangeRole" method="post" style="display:inline; display: flex; gap: 4px; align-items: center;">
+                    <input type="hidden" name="id" value="@user.Id" />
+                    <select name="newRole" class="form-control" style="padding: 2px 6px; font-size: 12px; width: auto;" onchange="this.form.submit()">
+                      <option value="Administrador" selected="@(user.Rol == "Administrador")">Administrador</option>
+                      <option value="Cliente" selected="@(user.Rol == "Cliente")">Cliente</option>
+                    </select>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     VENTANAS MODALES PARA GESTIÓN DE ÓRDENES Y CLIENTES
+     ===================================================================== -->
+
+<!-- MODAL: ACTUALIZAR ESTADO DE ORDEN -->
+<div id="modal-estado-orden" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+  <div style="background: #fff; border-radius: 6px; width: 90%; max-width: 480px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--color-borde); padding-bottom: 8px;">
+      <h3 style="color: var(--color-primario); font-size: 1.1rem; margin: 0;">Actualizar Estado: <span id="txt-modal-codigo">--</span></h3>
+      <button type="button" onclick="cerrarModal('modal-estado-orden')" style="background:none; border:none; font-size: 20px; cursor:pointer;">&times;</button>
+    </div>
+    <form asp-action="ActualizarOrden" method="post">
+      <input type="hidden" id="modal-estado-id" name="id" />
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Nuevo Estado: *</label>
+        <select id="modal-nuevo-estado" name="nuevoEstado" class="form-control" required>
+          <option value="Pendiente">Pendiente</option>
+          <option value="En Proceso">En Proceso</option>
+          <option value="Finalizado">Finalizado</option>
+          <option value="Cancelado">Cancelado</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom: 15px;">
+        <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Observaciones Técnicas de Taller:</label>
+        <textarea id="modal-estado-obs" name="observaciones" rows="3" class="form-control" placeholder="Detalle los avances o diagnóstico para el cliente..."></textarea>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" onclick="cerrarModal('modal-estado-orden')" class="btn btn-secondary">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar Estado</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: EMITIR PRESUPUESTO -->
+<div id="modal-presupuesto" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+  <div style="background: #fff; border-radius: 6px; width: 90%; max-width: 480px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--color-borde); padding-bottom: 8px;">
+      <h3 style="color: var(--color-primario); font-size: 1.1rem; margin: 0;">Presupuesto para Orden: <span id="txt-modal-pres-codigo">--</span></h3>
+      <button type="button" onclick="cerrarModal('modal-presupuesto')" style="background:none; border:none; font-size: 20px; cursor:pointer;">&times;</button>
+    </div>
+    <form asp-action="EmitirPresupuesto" method="post">
+      <input type="hidden" id="modal-pres-id" name="id" />
+      <p style="font-size: 13px; color: var(--color-texto-secundario); margin-bottom: 12px;">
+        Vehículo: <strong id="txt-modal-pres-vehiculo" style="color: var(--color-texto);">--</strong>
+      </p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+        <div class="form-group">
+          <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Mano de Obra ($): *</label>
+          <input type="number" id="pres-mano-obra" name="manoObra" step="0.01" min="0" value="0.00" class="form-control" required oninput="calcularTotalPresupuesto()" />
+        </div>
+        <div class="form-group">
+          <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Repuestos ($): *</label>
+          <input type="number" id="pres-repuestos" name="repuestos" step="0.01" min="0" value="0.00" class="form-control" required oninput="calcularTotalPresupuesto()" />
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Detalle de Trabajos y Repuestos:</label>
+        <textarea name="detalle" rows="2" class="form-control" placeholder="Ej. Cambio de bujías, aceite y filtros..."></textarea>
+      </div>
+      <div style="background-color: #F8FAFC; border: 1px solid var(--color-borde); padding: 10px; border-radius: 4px; text-align: right; margin-bottom: 14px;">
+        <span style="font-size: 13px; color: var(--color-texto-secundario);">Total: </span>
+        <strong id="pres-total-calculado" style="font-size: 1.2rem; color: var(--color-primario);">$0.00</strong>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" onclick="cerrarModal('modal-presupuesto')" class="btn btn-secondary">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar Presupuesto</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: NUEVO CLIENTE MANUAL -->
+<div id="modal-nuevo-cliente" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+  <div style="background: #fff; border-radius: 6px; width: 90%; max-width: 480px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--color-borde); padding-bottom: 8px;">
+      <h3 style="color: var(--color-primario); font-size: 1.1rem; margin: 0;">Registrar Nuevo Cliente</h3>
+      <button type="button" onclick="cerrarModal('modal-nuevo-cliente')" style="background:none; border:none; font-size: 20px; cursor:pointer;">&times;</button>
+    </div>
+    <form asp-action="CrearClienteManual" method="post">
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Nombres y Apellidos *</label>
+        <input type="text" name="nombreCompleto" class="form-control" placeholder="Ej. Roberto Gómez" required />
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+        <div class="form-group">
+          <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Cédula (10 dígitos) *</label>
+          <input type="text" name="cedula" class="form-control" placeholder="1712345678" maxlength="10" required />
+        </div>
+        <div class="form-group">
+          <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Teléfono *</label>
+          <input type="tel" name="telefono" class="form-control" placeholder="0991234567" required />
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Correo Electrónico *</label>
+        <input type="email" name="email" class="form-control" placeholder="cliente@correo.com" required />
+      </div>
+      <div class="form-group" style="margin-bottom: 14px;">
+        <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Contraseña Inicial:</label>
+        <input type="text" name="password" class="form-control" value="cliente123" required />
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" onclick="cerrarModal('modal-nuevo-cliente')" class="btn btn-secondary">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Crear Cuenta</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  function mostrarPestanaAdmin(idTab, btn) {
+    document.querySelectorAll('.tab-content-admin').forEach(t => t.style.display = 'none');
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.style.background = '#fff';
+      b.style.color = 'var(--color-texto)';
+      b.style.border = '1px solid var(--color-borde)';
+    });
+    document.getElementById(idTab).style.display = 'block';
+    btn.style.background = 'var(--color-primario)';
+    btn.style.color = '#fff';
+    btn.style.border = '1px solid var(--color-primario)';
+  }
+
+  // Delegación de eventos para evitar errores de sintaxis con comillas en JavaScript
+  document.addEventListener('click', function(e) {
+    var btnEstado = e.target.closest('.btn-modal-estado');
+    if (btnEstado) {
+      document.getElementById('modal-estado-id').value = btnEstado.getAttribute('data-id');
+      document.getElementById('txt-modal-codigo').innerText = '#' + btnEstado.getAttribute('data-codigo');
+      document.getElementById('modal-nuevo-estado').value = btnEstado.getAttribute('data-estado');
+      document.getElementById('modal-estado-obs').value = btnEstado.getAttribute('data-obs') || '';
+      document.getElementById('modal-estado-orden').style.display = 'flex';
+    }
+
+    var btnPres = e.target.closest('.btn-modal-pres');
+    if (btnPres) {
+      document.getElementById('modal-pres-id').value = btnPres.getAttribute('data-id');
+      document.getElementById('txt-modal-pres-codigo').innerText = '#' + btnPres.getAttribute('data-codigo');
+      document.getElementById('txt-modal-pres-vehiculo').innerText = btnPres.getAttribute('data-vehiculo') || 'Vehículo de la orden';
+      var total = parseFloat(btnPres.getAttribute('data-presupuesto')) || 0;
+      document.getElementById('pres-mano-obra').value = (total * 0.4).toFixed(2);
+      document.getElementById('pres-repuestos').value = (total * 0.6).toFixed(2);
+      calcularTotalPresupuesto();
+      document.getElementById('modal-presupuesto').style.display = 'flex';
+    }
+  });
+
+  function calcularTotalPresupuesto() {
+    var mo = parseFloat(document.getElementById('pres-mano-obra').value) || 0;
+    var rep = parseFloat(document.getElementById('pres-repuestos').value) || 0;
+    var total = mo + rep;
+    document.getElementById('pres-total-calculado').innerText = '$' + total.toFixed(2);
+  }
+
+  function cerrarModal(idModal) {
+    document.getElementById(idModal).style.display = 'none';
+  }
+
+  function filtrarTabla(idInput, idTbody) {
+    var query = document.getElementById(idInput).value.toLowerCase();
+    var rows = document.getElementById(idTbody).getElementsByTagName('tr');
+    for (var i = 0; i < rows.length; i++) {
+      var text = rows[i].innerText.toLowerCase();
+      rows[i].style.display = text.includes(query) ? '' : 'none';
+    }
+  }
+</script>

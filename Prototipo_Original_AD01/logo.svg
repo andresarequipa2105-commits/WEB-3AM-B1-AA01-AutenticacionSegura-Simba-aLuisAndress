@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 75" width="100%" height="100%">
+  <defs>
+    <linearGradient id="anx-corp-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E40AF" />
+      <stop offset="100%" stop-color="#0F294A" />
+    </linearGradient>
+    <linearGradient id="anx-accent-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Emblema Corporativo Automotriz de Precisión -->
+  <g transform="translate(6, 7)">
+    <!-- Escudo / Corona exterior de precisión -->
+    <path d="M 30,3 L 52,14 L 52,38 C 52,48 42,56 30,60 C 18,56 8,48 8,38 L 8,14 Z" 
+          fill="none" stroke="url(#anx-corp-blue)" stroke-width="2.5" stroke-linejoin="round"/>
+    
+    <!-- Centro interior sólido -->
+    <path d="M 30,8 L 47,17 L 47,37 C 47,44 39,51 30,54 C 21,51 13,44 13,37 L 13,17 Z" 
+          fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <!-- Silueta geométrica minimalista de vehículo -->
+    <path d="M 18,36 
+             C 21,32 25,24 30,22 
+             C 35,24 39,32 42,36 
+             L 44,38 
+             L 16,38 Z" 
+          fill="url(#anx-corp-blue)" />
+
+    <!-- Ruedas discretas -->
+    <circle cx="21" cy="40" r="3" fill="#1E40AF" />
+    <circle cx="21" cy="40" r="1.2" fill="#FFFFFF" />
+    <circle cx="39" cy="40" r="3" fill="#1E40AF" />
+    <circle cx="39" cy="40" r="1.2" fill="#FFFFFF" />
+
+    <!-- Línea tecnológica central de precisión -->
+    <line x1="30" y1="12" x2="30" y2="20" stroke="#2563EB" stroke-width="2" stroke-linecap="round" />
+    <circle cx="30" cy="48" r="2.5" fill="#2563EB" />
+  </g>
+
+  <!-- Tipografía Corporativa AUTONEX -->
+  <g transform="translate(76, 21)">
+    <!-- AUTO -->
+    <text x="0" y="27" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-weight="800" font-size="28" letter-spacing="1" fill="#0F172A">AUTO</text>
+    
+    <!-- NEX -->
+    <text x="80" y="27" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-weight="800" font-size="28" letter-spacing="1" fill="#1E40AF">NEX</text>
+    
+    <!-- Separador sutil -->
+    <line x1="2" y1="36" x2="200" y2="36" stroke="#E2E8F0" stroke-width="1.5" />
+
+    <!-- Subtítulo Corporativo -->
+    <text x="2" y="47" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-weight="600" font-size="8" letter-spacing="2.2" fill="#64748B">SERVICIOS AUTOMOTRICES</text>
+  </g>
+</svg>

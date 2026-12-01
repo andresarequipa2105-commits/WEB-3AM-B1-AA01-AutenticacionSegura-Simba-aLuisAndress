@@ -1,0 +1,158 @@
+@model MantenimientosDeAutos.Models.ViewModels.SolicitudViewModel
+
+@{
+    ViewData["Title"] = "Solicitud de Mantenimiento";
+    var tieneVehiculos = Model.VehiculosRegistrados != null && Model.VehiculosRegistrados.Any();
+}
+
+<div class="card" style="max-width: 720px; margin: 20px auto; background: #fff; border: 1px solid var(--color-borde); border-radius: 6px; padding: 25px;">
+  <div style="margin-bottom: 20px; border-bottom: 1px solid var(--color-borde); padding-bottom: 10px;">
+    <h1 style="color: var(--color-primario); font-size: 1.4rem; margin-bottom: 4px;">Formulario de Solicitud de Mantenimiento</h1>
+    <p style="font-size: 13px; color: var(--color-texto-secundario); margin: 0;">
+      Complete la información para registrar su cita técnica en AUTONEX.
+    </p>
+  </div>
+
+  <form asp-action="Solicitar" method="post">
+    
+    <!-- SECCIÓN 1: DATOS DEL CLIENTE -->
+    <fieldset style="border: 1px solid var(--color-borde); border-radius: 4px; padding: 15px; margin-bottom: 16px;">
+      <legend style="font-weight: 700; color: var(--color-primario); padding: 0 6px; font-size: 13px;">1. Datos Personales del Propietario</legend>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px;">
+        <div class="form-group">
+          <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Nombre y Apellido *</label>
+          <input type="text" name="ClienteNombre" value="@Model.ClienteNombre" class="form-control" placeholder="Ej. Carlos Mendoza" required />
+        </div>
+        <div class="form-group">
+          <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Cédula de Identidad (10 dígitos) *</label>
+          <input type="text" name="ClienteCedula" value="@Model.ClienteCedula" class="form-control" placeholder="1712345678" maxlength="10" required />
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div class="form-group">
+          <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Teléfono / Celular *</label>
+          <input type="tel" name="ClienteTelefono" value="@Model.ClienteTelefono" class="form-control" placeholder="0998765432" required />
+        </div>
+        <div class="form-group">
+          <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Correo Electrónico *</label>
+          <input type="email" name="ClienteCorreo" value="@Model.ClienteCorreo" class="form-control" placeholder="cliente@correo.com" required />
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- SECCIÓN 2: DATOS DEL VEHÍCULO -->
+    <fieldset style="border: 1px solid var(--color-borde); border-radius: 4px; padding: 15px; margin-bottom: 16px;">
+      <legend style="font-weight: 700; color: var(--color-primario); padding: 0 6px; font-size: 13px;">2. Información del Automóvil</legend>
+
+      @if (tieneVehiculos && Model.VehiculosRegistrados != null)
+      {
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Seleccionar Vehículo de su Cuenta:</label>
+          <select name="VehiculoId" class="form-control" onchange="toggleNuevoVehiculoBox(this.value)">
+            <option value="">-- Registrar otro automóvil para esta cita --</option>
+            @foreach (var v in Model.VehiculosRegistrados)
+            {
+              <option value="@v.Id">@v.Marca @v.Modelo @v.Anio [@v.Placa] (@v.Tipo)</option>
+            }
+          </select>
+        </div>
+      }
+
+      <div id="box-nuevo-vehiculo">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px;">
+          <div class="form-group">
+            <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Marca *</label>
+            <input type="text" id="inputVehMarca" name="VehMarca" class="form-control" placeholder="Ej. Toyota" />
+          </div>
+          <div class="form-group">
+            <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Modelo *</label>
+            <input type="text" id="inputVehModelo" name="VehModelo" class="form-control" placeholder="Ej. Corolla" />
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Año *</label>
+            <input type="number" name="VehAnio" class="form-control" placeholder="Ej. 2021" min="1980" max="2027" value="2022" />
+          </div>
+          <div class="form-group">
+            <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Placa *</label>
+            <input type="text" id="inputVehPlaca" name="VehPlaca" class="form-control" placeholder="Ej. PCX-4589" style="text-transform: uppercase;" />
+          </div>
+          <div class="form-group">
+            <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Tipo</label>
+            <select name="VehTipo" class="form-control">
+              <option value="Sedán">Sedán</option>
+              <option value="SUV">SUV</option>
+              <option value="Camioneta">Camioneta</option>
+              <option value="Hatchback">Hatchback</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- SECCIÓN 3: SERVICIOS REQUERIDOS -->
+    <fieldset style="border: 1px solid var(--color-borde); border-radius: 4px; padding: 15px; margin-bottom: 16px;">
+      <legend style="font-weight: 700; color: var(--color-primario); padding: 0 6px; font-size: 13px;">3. Seleccione los Servicios Requeridos *</legend>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-top: 6px;">
+        <label style="font-weight: normal; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+          <input type="checkbox" name="Servicios" value="Mantenimiento Preventivo" @(Model.Servicios.Contains("Mantenimiento Preventivo") ? "checked" : "") /> 1. Mantenimiento Preventivo
+        </label>
+        <label style="font-weight: normal; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+          <input type="checkbox" name="Servicios" value="Servicio de Frenos" @(Model.Servicios.Contains("Servicio de Frenos") ? "checked" : "") /> 2. Servicio de Frenos
+        </label>
+        <label style="font-weight: normal; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+          <input type="checkbox" name="Servicios" value="Neumáticos y Alineación" @(Model.Servicios.Contains("Neumáticos y Alineación") ? "checked" : "") /> 3. Neumáticos y Alineación
+        </label>
+        <label style="font-weight: normal; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+          <input type="checkbox" name="Servicios" value="Diagnóstico Computarizado" @(Model.Servicios.Contains("Diagnóstico Computarizado") ? "checked" : "") /> 4. Diagnóstico Computarizado
+        </label>
+        <label style="font-weight: normal; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+          <input type="checkbox" name="Servicios" value="Mecánica General y Motor" @(Model.Servicios.Contains("Mecánica General y Motor") ? "checked" : "") /> 5. Mecánica General y Motor
+        </label>
+        <label style="font-weight: normal; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+          <input type="checkbox" name="Servicios" value="Suspensión y Dirección" @(Model.Servicios.Contains("Suspensión y Dirección") ? "checked" : "") /> 6. Suspensión y Dirección
+        </label>
+        <label style="font-weight: normal; font-size: 13px; display: flex; align-items: center; gap: 6px;">
+          <input type="checkbox" name="Servicios" value="Sistema Eléctrico y Batería" @(Model.Servicios.Contains("Sistema Eléctrico y Batería") ? "checked" : "") /> 7. Sistema Eléctrico y Batería
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- SECCIÓN 4: DETALLE DEL PROBLEMA Y FECHA -->
+    <fieldset style="border: 1px solid var(--color-borde); border-radius: 4px; padding: 15px; margin-bottom: 20px;">
+      <legend style="font-weight: 700; color: var(--color-primario); padding: 0 6px; font-size: 13px;">4. Motivo de la Cita y Fecha</legend>
+
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Fecha Deseada: *</label>
+        <input type="date" name="FechaDeseada" class="form-control" value="@DateTime.UtcNow.AddDays(1).ToString("yyyy-MM-dd")" required />
+      </div>
+
+      <div class="form-group">
+        <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Descripción del Problema o Requerimiento: *</label>
+        <textarea name="Descripcion" rows="3" class="form-control" placeholder="Describa el motivo de la cita o requerimiento específico..." required></textarea>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="btn btn-primary btn-block" style="width: 100%; padding: 10px; font-size: 14px; font-weight: 600;">
+      Enviar Solicitud de Mantenimiento
+    </button>
+  </form>
+</div>
+
+<script>
+  function toggleNuevoVehiculoBox(selectValue) {
+    var box = document.getElementById('box-nuevo-vehiculo');
+    if (box) {
+      if (selectValue && selectValue !== "") {
+        box.style.display = 'none';
+      } else {
+        box.style.display = 'block';
+      }
+    }
+  }
+</script>

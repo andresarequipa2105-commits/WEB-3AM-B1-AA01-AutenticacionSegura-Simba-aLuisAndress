@@ -1,0 +1,529 @@
+/* ==========================================================================
+   AUTONEX - HOJA DE ESTILOS GENERAL (PROYECTO ACADÉMICO)
+   Tecnologías: CSS3 convencional sin frameworks
+   Diseño: Tema corporativo blanco, azul y gris claro. Super básico y ordenado.
+   ========================================================================== */
+
+/* 1. RESET Y CONFIGURACIÓN BÁSICA */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+  --color-fondo: #F8FAFC;
+  --color-blanco: #FFFFFF;
+  --color-texto: #1E293B;
+  --color-texto-secundario: #64748B;
+  --color-primario: #1E40AF;       /* Azul institucional */
+  --color-primario-hover: #1D4ED8;
+  --color-borde: #E2E8F0;
+  --color-borde-oscuro: #CBD5E1;
+  --color-exito: #16A34A;
+  --color-alerta: #EA580C;
+  --color-peligro: #DC2626;
+  --radio-borde: 6px;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.5;
+  font-size: 15px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2. CONTENEDOR Y ENCABEZADO DE NAVEGACIÓN */
+.container {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.main-content {
+  flex: 1;
+  padding: 25px 0;
+}
+
+.navbar {
+  background-color: var(--color-blanco);
+  border-bottom: 1px solid var(--color-borde);
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.nav-logo img {
+  height: 38px;
+  width: auto;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--color-texto);
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: var(--radio-borde);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background-color: #EFF6FF;
+  color: var(--color-primario);
+}
+
+/* 3. BOTONES */
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  border-radius: var(--radio-borde);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--color-primario);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--color-primario);
+  color: var(--color-primario);
+}
+
+.btn-outline:hover {
+  background-color: #EFF6FF;
+}
+
+.btn-secondary {
+  background-color: #F1F5F9;
+  border-color: var(--color-borde-oscuro);
+  color: var(--color-texto);
+}
+
+.btn-secondary:hover {
+  background-color: #E2E8F0;
+}
+
+.btn-danger {
+  background-color: #FEE2E2;
+  border-color: #FECACA;
+  color: var(--color-peligro);
+}
+
+.btn-danger:hover {
+  background-color: #FCA5A5;
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+/* 4. TARJETAS Y PANELES */
+.card {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card-header {
+  border-bottom: 1px solid var(--color-borde);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-title {
+  font-size: 1.15rem;
+  color: var(--color-primario);
+  font-weight: 700;
+}
+
+/* 5. FORMULARIOS */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--color-texto);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--color-borde-oscuro);
+  border-radius: var(--radio-borde);
+  background-color: var(--color-blanco);
+  color: var(--color-texto);
+  font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.15);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* 6. TABLAS */
+.table-responsive {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+th {
+  background-color: #F8FAFC;
+  color: var(--color-texto-secundario);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+tr:hover {
+  background-color: #F8FAFC;
+}
+
+/* 7. PESTAÑAS (TABS) */
+.tabs-nav {
+  display: flex;
+  border-bottom: 2px solid var(--color-borde);
+  margin-bottom: 20px;
+  gap: 5px;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-texto-secundario);
+  cursor: pointer;
+  margin-bottom: -2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.tab-btn:hover {
+  color: var(--color-primario);
+}
+
+.tab-btn.active {
+  color: var(--color-primario);
+  border-bottom-color: var(--color-primario);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* 8. ETIQUETAS DE ESTADO (BADGES) */
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-pendiente { background-color: #FEF3C7; color: #92400E; }
+.badge-revision { background-color: #E0E7FF; color: #3730A3; }
+.badge-aprobado { background-color: #DCFCE7; color: #166534; }
+.badge-proceso { background-color: #DBEAFE; color: #1E40AF; }
+.badge-finalizado { background-color: #D1FAE5; color: #065F46; }
+.badge-cancelado { background-color: #FEE2E2; color: #991B1B; }
+
+/* 9. ESTADÍSTICAS BÁSICAS */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-box {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 15px;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--color-texto-secundario);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.stat-number {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--color-primario);
+}
+
+/* 10. STEPPER VISUAL SENCILLO (5 ETAPAS) */
+.stepper-container {
+  display: flex;
+  justify-content: space-between;
+  margin: 18px 0;
+  position: relative;
+}
+
+.stepper-container::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+  background-color: var(--color-borde);
+  z-index: 1;
+}
+
+.step-item {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  flex: 1;
+}
+
+.step-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--color-blanco);
+  border: 2px solid var(--color-borde-oscuro);
+  color: var(--color-texto-secundario);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 6px auto;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.step-item.active .step-circle {
+  border-color: var(--color-primario);
+  background-color: var(--color-primario);
+  color: #FFFFFF;
+}
+
+.step-item.completed .step-circle {
+  border-color: var(--color-exito);
+  background-color: var(--color-exito);
+  color: #FFFFFF;
+}
+
+.step-text {
+  font-size: 11px;
+  color: var(--color-texto-secundario);
+  font-weight: 500;
+}
+
+.step-item.active .step-text,
+.step-item.completed .step-text {
+  color: var(--color-texto);
+  font-weight: 700;
+}
+
+/* 11. MODAL BÁSICO */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 23, 42, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 15px;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-box {
+  background-color: var(--color-blanco);
+  border-radius: var(--radio-borde);
+  width: 100%;
+  max-width: 500px;
+  border: 1px solid var(--color-borde);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-borde);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--color-texto-secundario);
+}
+
+.modal-body {
+  padding: 18px;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  padding: 12px 18px;
+  border-top: 1px solid var(--color-borde);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  background-color: #F8FAFC;
+}
+
+/* 12. PIE DE PÁGINA */
+.footer {
+  background-color: var(--color-blanco);
+  border-top: 1px solid var(--color-borde);
+  padding: 20px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-texto-secundario);
+}
+
+/* 13. VISTAS DE LA SINGLE PAGE APPLICATION (SPA) */
+.vista-seccion {
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 14. RESPONSIVE BÁSICO */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  .stepper-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .stepper-container::before {
+    display: none;
+  }
+}

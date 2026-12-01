@@ -1,0 +1,37 @@
+@using Microsoft.AspNetCore.Identity
+@using MantenimientosDeAutos.Data.Entities
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    var currentUser = await UserManager.GetUserAsync(User);
+    var displayName = currentUser?.NombreCompleto ?? User.Identity?.Name ?? "Usuario";
+
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        @if (User.IsInRole("Administrador"))
+        {
+            <a asp-controller="Admin" asp-action="Index" class="btn-nav-primary admin-badge" style="text-decoration: none; font-size: 13px; font-weight: 600;">Panel Admin</a>
+        }
+        else if (User.IsInRole("Cliente"))
+        {
+            <a asp-controller="Client" asp-action="Index" class="btn-nav-primary client-badge" style="text-decoration: none; font-size: 13px; font-weight: 600;">Mi Cuenta</a>
+        }
+
+        <a asp-controller="Account" asp-action="Profile" title="Ver Perfil" style="text-decoration: none; font-size: 14px; color: var(--color-texto); font-weight: 500;">
+            @displayName
+        </a>
+
+        <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline; margin: 0;">
+            <button type="submit" class="btn-logout" style="padding: 4px 10px; font-size: 13px; cursor: pointer;">
+                Cerrar Sesión
+            </button>
+        </form>
+    </div>
+}
+else
+{
+    <a asp-controller="Account" asp-action="Login" class="btn-nav-primary" style="text-decoration: none; font-size: 14px;">
+        Iniciar Sesión
+    </a>
+}

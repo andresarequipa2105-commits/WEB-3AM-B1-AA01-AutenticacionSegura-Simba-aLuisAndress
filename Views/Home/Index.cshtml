@@ -1,0 +1,114 @@
+@{
+    ViewData["Title"] = "Plataforma Web de Mantenimiento Automotriz";
+}
+
+<!-- SECCIÓN 1: INICIO Y CATÁLOGO DE SERVICIOS (COPIA EXACTA DEL DISEÑO ORIGINAL AUTONEX) -->
+<section id="seccion-inicio" class="vista-seccion" style="display: block;">
+  
+  <!-- Hero / Bienvenida -->
+  <div class="card" style="text-align: center; padding: 40px 20px; background-color: #FFFFFF;">
+    <h1 style="color: var(--color-primario); font-size: 2rem; margin-bottom: 10px;">Mantenimiento Automotriz AUTONEX</h1>
+    <p style="color: var(--color-texto-secundario); max-width: 650px; margin: 0 auto 20px auto; font-size: 15px;">
+      Plataforma web para la solicitud y seguimiento de servicios mecánicos, inspección técnica y presupuestos para su automóvil.
+    </p>
+    <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+      <a asp-controller="Home" asp-action="Solicitar" class="btn btn-primary" style="text-decoration: none;">Solicitar Servicio Ahora</a>
+      @if (User.Identity?.IsAuthenticated == true)
+      {
+          <a asp-controller="Client" asp-action="Index" class="btn btn-secondary" style="text-decoration: none;">Mi Portal de Cliente</a>
+      }
+      else
+      {
+          <a asp-controller="Account" asp-action="Login" class="btn btn-secondary" style="text-decoration: none;">Iniciar Sesión / Registrarse</a>
+      }
+    </div>
+  </div>
+
+  <!-- Catálogo de 7 Servicios Mecánicos Básicos -->
+  <div id="servicios" style="margin-top: 30px;">
+    <div style="text-align: center; margin-bottom: 20px;">
+      <h2 style="color: var(--color-primario); font-size: 1.5rem;">Nuestros Servicios Mecánicos</h2>
+      <p style="color: var(--color-texto-secundario); font-size: 14px;">Servicios disponibles para todo tipo de vehículos (Sedán, SUV, Camioneta)</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
+      
+      <div class="card" style="margin-bottom: 0;">
+        <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 6px;">1. Mantenimiento Preventivo</h3>
+        <p style="color: var(--color-texto-secundario); font-size: 13px; margin-bottom: 12px;">
+          Cambio de aceite sintético, sustitución de filtros de aire, aceite y combustible, y revisión de fluidos generales.
+        </p>
+        <a asp-controller="Home" asp-action="Solicitar" asp-route-servicio="Mantenimiento Preventivo" class="btn btn-outline btn-sm" style="text-decoration: none; display: inline-block;">Solicitar Este Servicio</a>
+      </div>
+
+      <div class="card" style="margin-bottom: 0;">
+        <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 6px;">2. Servicio de Frenos</h3>
+        <p style="color: var(--color-texto-secundario); font-size: 13px; margin-bottom: 12px;">
+          Inspección y cambio de pastillas cerámicas, rectificación de discos, tambores y purga de líquido de freno DOT 4.
+        </p>
+        <a asp-controller="Home" asp-action="Solicitar" asp-route-servicio="Servicio de Frenos" class="btn btn-outline btn-sm" style="text-decoration: none; display: inline-block;">Solicitar Este Servicio</a>
+      </div>
+
+      <div class="card" style="margin-bottom: 0;">
+        <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 6px;">3. Neumáticos y Alineación</h3>
+        <p style="color: var(--color-texto-secundario); font-size: 13px; margin-bottom: 12px;">
+          Alineación computarizada 3D, balanceo dinámico de las 4 ruedas, calibración de presión y rotación periódica.
+        </p>
+        <a asp-controller="Home" asp-action="Solicitar" asp-route-servicio="Neumáticos y Alineación" class="btn btn-outline btn-sm" style="text-decoration: none; display: inline-block;">Solicitar Este Servicio</a>
+      </div>
+
+      <div class="card" style="margin-bottom: 0;">
+        <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 6px;">4. Diagnóstico Computarizado</h3>
+        <p style="color: var(--color-texto-secundario); font-size: 13px; margin-bottom: 12px;">
+          Lectura de códigos de error con escáner automotriz OBD-II, revisión de sensores y apagado de testigo Check Engine.
+        </p>
+        <a asp-controller="Home" asp-action="Solicitar" asp-route-servicio="Diagnóstico Computarizado" class="btn btn-outline btn-sm" style="text-decoration: none; display: inline-block;">Solicitar Este Servicio</a>
+      </div>
+
+      <div class="card" style="margin-bottom: 0;">
+        <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 6px;">5. Mecánica General y Motor</h3>
+        <p style="color: var(--color-texto-secundario); font-size: 13px; margin-bottom: 12px;">
+          Afinamiento de motor, cambio de bujías, banda de distribución, bomba de agua y kit de embrague.
+        </p>
+        <a asp-controller="Home" asp-action="Solicitar" asp-route-servicio="Mecánica General y Motor" class="btn btn-outline btn-sm" style="text-decoration: none; display: inline-block;">Solicitar Este Servicio</a>
+      </div>
+
+      <div class="card" style="margin-bottom: 0;">
+        <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 6px;">6. Suspensión y Dirección</h3>
+        <p style="color: var(--color-texto-secundario); font-size: 13px; margin-bottom: 12px;">
+          Revisión y cambio de amortiguadores, rótulas, terminales de dirección, terminales axiales y bujes.
+        </p>
+        <a asp-controller="Home" asp-action="Solicitar" asp-route-servicio="Suspensión y Dirección" class="btn btn-outline btn-sm" style="text-decoration: none; display: inline-block;">Solicitar Este Servicio</a>
+      </div>
+
+      <div class="card" style="margin-bottom: 0;">
+        <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 6px;">7. Sistema Eléctrico y Batería</h3>
+        <p style="color: var(--color-texto-secundario); font-size: 13px; margin-bottom: 12px;">
+          Diagnóstico de batería, prueba del alternador, motor de arranque, fusibles y circuitos de iluminación.
+        </p>
+        <a asp-controller="Home" asp-action="Solicitar" asp-route-servicio="Sistema Eléctrico y Batería" class="btn btn-outline btn-sm" style="text-decoration: none; display: inline-block;">Solicitar Este Servicio</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Información del Taller y Horarios -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 30px;">
+    <div class="card" style="margin-bottom: 0;">
+      <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 8px;">Quiénes Somos</h3>
+      <p style="font-size: 13px; color: var(--color-texto-secundario); line-height: 1.6;">
+        AUTONEX es un taller de servicios automotrices enfocado en el mantenimiento integral de vehículos multimarca. Trabajamos con repuestos nuevos y emitimos presupuestos claros antes de realizar cualquier intervención.
+      </p>
+    </div>
+
+    <div class="card" style="margin-bottom: 0;">
+      <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 8px;">Horarios de Atención</h3>
+      <ul style="list-style: none; font-size: 13px; color: var(--color-texto-secundario); line-height: 1.8;">
+        <li><strong>Lunes a Viernes:</strong> 08:00 AM - 06:00 PM</li>
+        <li><strong>Sábados:</strong> 08:30 AM - 02:00 PM</li>
+        <li><strong>Domingos y Feriados:</strong> Cerrado</li>
+      </ul>
+    </div>
+  </div>
+
+</section>

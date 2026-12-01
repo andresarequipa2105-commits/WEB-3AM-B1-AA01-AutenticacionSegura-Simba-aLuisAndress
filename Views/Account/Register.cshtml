@@ -1,0 +1,69 @@
+@model MantenimientosDeAutos.Models.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Registro de Usuario";
+}
+
+<div class="auth-card" style="max-width: 520px;">
+    <div style="text-align: center; margin-bottom: 25px;">
+        <h2 style="color: var(--color-primario); margin-bottom: 6px;">Crear una Cuenta</h2>
+        <p style="color: var(--color-texto-secundario); font-size: 14px;">
+            Regístrese para gestionar el historial y mantenimiento de sus vehículos
+        </p>
+    </div>
+
+    <form asp-action="Register" method="post">
+        <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+        <div class="form-group">
+            <label asp-for="NombreCompleto"></label>
+            <input asp-for="NombreCompleto" class="form-control" placeholder="Ej: Juan Carlos Pérez" />
+            <span asp-validation-for="NombreCompleto" class="text-danger"></span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+                <label asp-for="Cedula"></label>
+                <input asp-for="Cedula" class="form-control" placeholder="10 dígitos" maxlength="10" />
+                <span asp-validation-for="Cedula" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Telefono"></label>
+                <input asp-for="Telefono" class="form-control" placeholder="Ej: 0991234567" />
+                <span asp-validation-for="Telefono" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" placeholder="correo@ejemplo.com" autocomplete="username" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" class="form-control" placeholder="Mínimo 6 caracteres con mayúsculas y números" autocomplete="new-password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+            <small style="color: var(--color-texto-secundario); font-size: 11px; display: block; margin-top: 3px;">
+                * Debe incluir mayúscula, minúscula, número y carácter especial (*, #, $, etc.).
+            </small>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ConfirmPassword"></label>
+            <input asp-for="ConfirmPassword" class="form-control" placeholder="Repita la contraseña elegida" autocomplete="new-password" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn-submit" style="margin-top: 10px;">
+            Crear mi Cuenta
+        </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--color-borde); font-size: 14px;">
+        <span style="color: var(--color-texto-secundario);">¿Ya dispone de una cuenta?</span>
+        <a asp-action="Login" style="color: var(--color-primario); font-weight: 600; text-decoration: none; margin-left: 5px;">
+            Iniciar Sesión
+        </a>
+    </div>
+</div>

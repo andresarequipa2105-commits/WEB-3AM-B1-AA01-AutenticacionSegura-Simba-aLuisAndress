@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Acceso Denegado";
+}
+
+<div class="auth-card" style="text-align: center; max-width: 500px;">
+    <div style="font-size: 45px; margin-bottom: 15px;">🚫</div>
+    <h2 style="color: var(--color-peligro); margin-bottom: 10px;">Acceso Denegado (403)</h2>
+    <p style="color: var(--color-texto-secundario); font-size: 15px; line-height: 1.6; margin-bottom: 25px;">
+        Usted no posee los privilegios ni el rol necesario para acceder a este recurso administrativo protegido.
+    </p>
+    <div style="display: flex; gap: 12px; justify-content: center;">
+        <a asp-controller="Home" asp-action="Index" class="btn-submit" style="width: auto; padding: 10px 20px; text-decoration: none;">
+            Ir al Inicio
+        </a>
+        <a asp-controller="Client" asp-action="Index" class="btn-submit" style="width: auto; padding: 10px 20px; background-color: #475569; text-decoration: none;">
+            Mi Portal Personal
+        </a>
+    </div>
+</div>

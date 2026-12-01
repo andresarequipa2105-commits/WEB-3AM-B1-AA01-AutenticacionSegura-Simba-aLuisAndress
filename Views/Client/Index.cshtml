@@ -1,0 +1,300 @@
+@model MantenimientosDeAutos.Models.ViewModels.ClientDashboardViewModel
+
+@{
+    ViewData["Title"] = "Portal del Cliente";
+}
+
+<!-- Encabezado de Bienvenida del Cliente -->
+<div class="card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+  <div>
+    <h1 style="color: var(--color-primario); font-size: 1.4rem; margin-bottom: 4px;">
+      Bienvenido, <span>@Model.Profile.NombreCompleto</span>
+    </h1>
+    <p style="color: var(--color-texto-secundario); font-size: 13px;">
+      Portal para la gestión de sus vehículos y consulta de órdenes de mantenimiento.
+    </p>
+  </div>
+  <div>
+    <a asp-controller="Home" asp-action="Solicitar" class="btn btn-primary" style="text-decoration: none;">+ Solicitar Mantenimiento</a>
+  </div>
+</div>
+
+<!-- Pestañas del Cliente -->
+<div class="tabs-nav" style="display: flex; gap: 8px; margin-bottom: 15px; border-bottom: 2px solid var(--color-borde); padding-bottom: 10px; flex-wrap: wrap;">
+  <button type="button" id="tab-btn-veh" class="tab-btn active" onclick="cambiarTabCliente('tab-vehiculos', this)" style="padding: 8px 16px; border: 1px solid var(--color-primario); background: var(--color-primario); color: #fff; border-radius: 4px; cursor: pointer; font-weight: 600;">
+    1. Mis Vehículos (@Model.Vehiculos.Count)
+  </button>
+  <button type="button" id="tab-btn-seg" class="tab-btn" onclick="cambiarTabCliente('tab-seguimiento', this)" style="padding: 8px 16px; border: 1px solid var(--color-borde); background: #fff; color: var(--color-texto); border-radius: 4px; cursor: pointer; font-weight: 600;">
+    2. Seguimiento de Pedidos (@Model.Ordenes.Count(o => o.Estado != "Finalizado" && o.Estado != "Cancelado"))
+  </button>
+  <button type="button" id="tab-btn-his" class="tab-btn" onclick="cambiarTabCliente('tab-historial', this)" style="padding: 8px 16px; border: 1px solid var(--color-borde); background: #fff; color: var(--color-texto); border-radius: 4px; cursor: pointer; font-weight: 600;">
+    3. Historial de Mantenimientos (@Model.Ordenes.Count)
+  </button>
+  <button type="button" id="tab-btn-per" class="tab-btn" onclick="cambiarTabCliente('tab-perfil', this)" style="padding: 8px 16px; border: 1px solid var(--color-borde); background: #fff; color: var(--color-texto); border-radius: 4px; cursor: pointer; font-weight: 600;">
+    4. Información de Perfil
+  </button>
+</div>
+
+<!-- PESTAÑA 1: MIS VEHÍCULOS -->
+<div id="tab-vehiculos" class="tab-seccion-cli" style="display: block;">
+  <div class="card" style="margin-bottom: 20px;">
+    <div class="card-header" style="margin-bottom: 15px;">
+      <h2 class="card-title" style="font-size: 1.15rem; color: var(--color-primario);">Automóviles Registrados</h2>
+    </div>
+
+    @if (!Model.Vehiculos.Any())
+    {
+      <p style="color: var(--color-texto-secundario); font-size: 14px; text-align: center; padding: 20px;">
+        No tiene vehículos registrados. Ingrese los datos de su vehículo en el formulario de abajo.
+      </p>
+    }
+    else
+    {
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+        @foreach (var veh in Model.Vehiculos)
+        {
+          <div style="background-color: #F8FAFC; border: 1px solid var(--color-borde); border-radius: 6px; padding: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 6px;">
+              <h4 style="color: var(--color-primario); font-size: 15px; margin: 0;">@veh.Marca @veh.Modelo (@veh.Anio)</h4>
+              <span class="badge-status badge-active" style="font-size: 11px;">@veh.Tipo</span>
+            </div>
+            <p style="font-size: 13px; color: var(--color-texto-secundario); margin-bottom: 4px;">
+              Placa: <strong style="color: var(--color-texto);">@veh.Placa</strong>
+            </p>
+            <p style="font-size: 13px; color: var(--color-texto-secundario); margin-bottom: 4px;">
+              Color: <span>@(string.IsNullOrEmpty(veh.Color) ? "No especificado" : veh.Color)</span>
+            </p>
+            <p style="font-size: 13px; color: var(--color-texto-secundario); margin-bottom: 8px;">
+              Kilometraje: <strong>@veh.Kilometraje.ToString("N0") km</strong>
+            </p>
+            <div style="border-top: 1px dashed var(--color-borde); padding-top: 6px; font-size: 11px; color: var(--color-texto-secundario);">
+              Fecha de registro: @veh.FechaRegistro.ToLocalTime().ToString("dd/MM/yyyy")
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Formulario para agregar un vehículo nuevo -->
+  <div class="card">
+    <div class="card-header" style="margin-bottom: 15px;">
+      <h3 class="card-title" style="font-size: 1.05rem; color: var(--color-primario);">Registrar Nuevo Vehículo</h3>
+    </div>
+    <form asp-action="RegistrarVehiculo" method="post">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px;">
+        <div class="form-group">
+          <label>Marca *</label>
+          <input type="text" name="Marca" class="form-control" placeholder="Ej. Toyota" required />
+        </div>
+        <div class="form-group">
+          <label>Modelo *</label>
+          <input type="text" name="Modelo" class="form-control" placeholder="Ej. Corolla" required />
+        </div>
+        <div class="form-group">
+          <label>Año *</label>
+          <input type="number" name="Anio" class="form-control" placeholder="Ej. 2022" min="1980" max="2027" value="2022" required />
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 15px;">
+        <div class="form-group">
+          <label>Placa *</label>
+          <input type="text" name="Placa" class="form-control" placeholder="Ej. PCX-4589" style="text-transform: uppercase;" required />
+        </div>
+        <div class="form-group">
+          <label>Tipo de Carrocería *</label>
+          <select name="Tipo" class="form-control">
+            <option value="Sedán">Sedán</option>
+            <option value="SUV">SUV</option>
+            <option value="Camioneta">Camioneta</option>
+            <option value="Hatchback">Hatchback</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Color</label>
+          <input type="text" name="Color" class="form-control" placeholder="Ej. Blanco, Gris" />
+        </div>
+        <div class="form-group">
+          <label>Kilometraje Actual (km)</label>
+          <input type="number" name="Kilometraje" class="form-control" placeholder="Ej. 45000" min="0" value="0" />
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Guardar Vehículo</button>
+    </form>
+  </div>
+</div>
+
+<!-- PESTAÑA 2: SEGUIMIENTO DE PEDIDOS -->
+<div id="tab-seguimiento" class="tab-seccion-cli" style="display: none;">
+  <div class="card">
+    <div class="card-header" style="margin-bottom: 15px;">
+      <h2 class="card-title" style="font-size: 1.15rem; color: var(--color-primario);">Seguimiento de Servicios Solicitados</h2>
+    </div>
+
+    @if (!Model.Ordenes.Any())
+    {
+      <p style="color: var(--color-texto-secundario); font-size: 14px; text-align: center; padding: 25px;">
+        No tiene órdenes de mantenimiento registradas actualmente.
+      </p>
+    }
+    else
+    {
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        @foreach (var orden in Model.Ordenes)
+        {
+          <div style="border: 1px solid var(--color-borde); border-radius: 6px; padding: 18px; background: #fff;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;">
+              <div>
+                <strong style="color: var(--color-primario); font-size: 16px;">Orden N° @orden.CodigoOrden</strong>
+                <span style="font-size: 12px; color: var(--color-texto-secundario); margin-left: 8px;">
+                  Fecha: @orden.FechaIngreso.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                </span>
+              </div>
+              <div>
+                @if (orden.Estado == "Finalizado")
+                {
+                  <span class="badge-status badge-active">Finalizado</span>
+                }
+                else if (orden.Estado == "En Proceso" || orden.Estado == "En proceso")
+                {
+                  <span class="badge-status" style="background-color: #DBEAFE; color: #1E40AF;">En Proceso</span>
+                }
+                else if (orden.Estado == "Cancelado")
+                {
+                  <span class="badge-status badge-inactive">Cancelado</span>
+                }
+                else
+                {
+                  <span class="badge-status" style="background-color: #FEF3C7; color: #B45309;">Pendiente</span>
+                }
+              </div>
+            </div>
+
+            <p style="font-size: 13px; margin-bottom: 4px;">
+              <strong>Vehículo:</strong> @(string.IsNullOrEmpty(orden.VehiculoTexto) ? "-" : orden.VehiculoTexto)
+            </p>
+            <p style="font-size: 13px; color: var(--color-texto-secundario); margin-bottom: 4px;">
+              <strong>Servicios:</strong> @orden.ServiciosSolicitados
+            </p>
+            <p style="font-size: 13px; color: var(--color-texto-secundario); margin-bottom: 8px;">
+              <strong>Descripción:</strong> @orden.Descripcion
+            </p>
+
+            @if (!string.IsNullOrEmpty(orden.ObservacionesTaller))
+            {
+              <div style="background-color: #F8FAFC; border-left: 3px solid var(--color-primario); padding: 8px 12px; border-radius: 4px; margin-bottom: 10px; font-size: 12px;">
+                <strong>Observaciones de taller:</strong> @orden.ObservacionesTaller
+              </div>
+            }
+
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-borde); padding-top: 8px; margin-top: 8px;">
+              <span style="font-size: 13px; color: var(--color-texto-secundario);">Presupuesto:</span>
+              <strong style="font-size: 16px; color: var(--color-primario);">$@orden.Presupuesto.ToString("F2")</strong>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+<!-- PESTAÑA 3: HISTORIAL DE MANTENIMIENTOS -->
+<div id="tab-historial" class="tab-seccion-cli" style="display: none;">
+  <div class="card">
+    <div class="card-header" style="margin-bottom: 15px;">
+      <h2 class="card-title" style="font-size: 1.15rem; color: var(--color-primario);">Historial de Mantenimientos</h2>
+    </div>
+    <div class="table-responsive" style="overflow-x: auto;">
+      <table class="data-table" style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr style="background-color: #F8FAFC;">
+            <th>N° Orden</th>
+            <th>Fecha</th>
+            <th>Vehículo</th>
+            <th>Servicios</th>
+            <th>Estado</th>
+            <th>Presupuesto</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (!Model.Ordenes.Any())
+          {
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 20px; color: var(--color-texto-secundario);">
+                No cuenta con órdenes en su historial.
+              </td>
+            </tr>
+          }
+          @foreach (var ord in Model.Ordenes)
+          {
+            <tr>
+              <td><strong style="color: var(--color-primario);">@ord.CodigoOrden</strong></td>
+              <td style="font-size: 13px;">@ord.FechaIngreso.ToLocalTime().ToString("dd/MM/yyyy")</td>
+              <td>@(string.IsNullOrEmpty(ord.VehiculoTexto) ? "-" : ord.VehiculoTexto)</td>
+              <td style="font-size: 13px;">@ord.ServiciosSolicitados</td>
+              <td>
+                <span class="badge-status @(ord.Estado == "Finalizado" ? "badge-active" : (ord.Estado == "Cancelado" ? "badge-inactive" : ""))" style="@(ord.Estado == "En Proceso" || ord.Estado == "En proceso" ? "background-color: #DBEAFE; color: #1E40AF;" : (ord.Estado == "Pendiente" ? "background-color: #FEF3C7; color: #B45309;" : ""))">
+                  @ord.Estado
+                </span>
+              </td>
+              <td style="font-weight: 700; color: var(--color-primario);">$@ord.Presupuesto.ToString("F2")</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- PESTAÑA 4: INFORMACIÓN DE PERFIL -->
+<div id="tab-perfil" class="tab-seccion-cli" style="display: none;">
+  <div class="card" style="max-width: 580px; margin: 0 auto;">
+    <div class="card-header" style="margin-bottom: 15px;">
+      <h2 class="card-title" style="font-size: 1.15rem; color: var(--color-primario);">Datos del Perfil</h2>
+    </div>
+    <form asp-action="ActualizarPerfil" method="post">
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Nombres y Apellidos *</label>
+        <input type="text" name="nombreCompleto" value="@Model.Profile.NombreCompleto" class="form-control" required />
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+        <div class="form-group">
+          <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Cédula (Solo Lectura)</label>
+          <input type="text" value="@Model.Profile.Cedula" class="form-control" readonly disabled style="background-color: #F1F5F9;" />
+        </div>
+        <div class="form-group">
+          <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Teléfono *</label>
+          <input type="tel" name="telefono" value="@Model.Profile.Telefono" class="form-control" required />
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Correo Electrónico (Solo Lectura)</label>
+        <input type="email" value="@Model.Profile.Email" class="form-control" readonly disabled style="background-color: #F1F5F9;" />
+      </div>
+
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label style="display: block; font-weight: 600; margin-bottom: 4px; font-size: 13px;">Actualizar Contraseña (Opcional):</label>
+        <input type="password" name="nuevaClave" class="form-control" placeholder="Dejar en blanco para conservar la actual" minlength="6" />
+      </div>
+
+      <button type="submit" class="btn btn-primary">Guardar Cambios de Perfil</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  function cambiarTabCliente(idTab, btn) {
+    document.querySelectorAll('.tab-seccion-cli').forEach(t => t.style.display = 'none');
+    document.querySelectorAll('.tabs-nav .tab-btn').forEach(b => {
+      b.style.background = '#fff';
+      b.style.color = 'var(--color-texto)';
+      b.style.border = '1px solid var(--color-borde)';
+    });
+    document.getElementById(idTab).style.display = 'block';
+    btn.style.background = 'var(--color-primario)';
+    btn.style.color = '#fff';
+    btn.style.border = '1px solid var(--color-primario)';
+  }
+</script>

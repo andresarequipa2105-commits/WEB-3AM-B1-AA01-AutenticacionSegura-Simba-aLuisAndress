@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUTONEX - Plataforma Web de Mantenimiento Automotriz</title>
+  <!-- Enlace a la hoja de estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN GLOBAL DE LA SPA -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" onclick="mostrarSeccion('seccion-inicio'); return false;" class="nav-logo" title="Ir al Inicio">
+        <img src="logo.svg" alt="AUTONEX Logo">
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#" id="nav-link-inicio" class="active" onclick="mostrarSeccion('seccion-inicio'); return false;">Inicio</a></li>
+          <li><a href="#servicios" onclick="irAServicios(); return false;">Servicios</a></li>
+          <li><a href="#" id="nav-link-solicitar" onclick="mostrarSeccion('seccion-solicitar'); return false;">Solicitar Mantenimiento</a></li>
+          <li id="nav-auth-actions">
+            <!-- Rellenado dinámicamente según sesión (Iniciar Sesión / Mi Cuenta / Salir) -->
+            <button type="button" onclick="mostrarSeccion('seccion-login')" class="btn btn-primary btn-sm">Iniciar Sesión</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL DONDE CAMBIAN LAS VISTAS DE LA SPA -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- =====================================================================
+           SECCIÓN 1: INICIO Y CATÁLOGO DE SERVICIOS (VISIBLE POR DEFECTO)
+           ===================================================================== -->
+      <section id="seccion-inicio" class="vista-seccion" style="display: block;">
+        
+        <!-- Hero / Bienvenida -->
+        <div class="card" style="text-align: center; padding: 40px 20px; background-color: #FFFFFF;">
+          <h1 style="color: var(--color-primario); font-size: 2rem; margin-bottom: 10px;">Mantenimiento Automotriz AUTONEX</h1>
+          <p style="color: var(--color-texto-secundario); max-width: 650px; margin: 0 auto 20px auto; font-size: 15px;">
+            Plataforma web para la solicitud y seguimiento de servicios mecánicos, inspección técnica y presupuestos para su automóvil.
+          </p>
+          <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <button type="button" onclick="mostrarSeccion('seccion-solicitar')" class="btn btn-primary">Solicitar Servicio Ahora</button>
+            <button type="button" onclick="mostrarSeccion('seccion-login')" class="btn btn-secondary">Iniciar Sesión / Registrarse</button>
+          </div>
+        </div>
+
+        <!-- Catálogo de 7 Servicios Mecánicos Básicos (Sin imágenes pesadas) -->
+        <div id="servicios" style="margin-top: 30px;">
+          <div style="text-align: center; margin-bottom: 20px;">
+            <h2 style="color: var(--color-primario); font-size: 1.5rem;">Nuestros Servicios Mecánicos</h2>
+            <p style="color: var(--color-texto-secundario); font-size: 14px;">Servicios disponibles para todo tipo de vehículos (Sedán, SUV, Camioneta)</p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
+            
+            <div class="card" style="margin-bottom: 0;">
+              <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 6px;">1. Mantenimiento Preventivo</h3>
+              <p style="color: var(--color-texto-secundario); font-size: 13px; margin-bottom: 12px;">
+                Cambio de aceite sintético, sustitución de filtros de aire, aceite y combustible, y revisión de fluidos generales.
+              </p>
+              <button type="button" onclick="mostrarSeccion('seccion-solicitar', 'Mantenimiento Preventivo')" class="btn btn-outline btn-sm">Solicitar Este Servicio</button>
+            </div>
+
+            <div class="card" style="margin-bottom: 0;">
+              <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 6px;">2. Servicio de Frenos</h3>
+              <p style="color: var(--color-texto-secundario); font-size: 13px; margin-bottom: 12px;">
+                Inspección y cambio de pastillas cerámicas, rectificación de discos, tambores y purga de líquido de freno DOT 4.
+              </p>
+              <button type="button" onclick="mostrarSeccion('seccion-solicitar', 'Servicio de Frenos')" class="btn btn-outline btn-sm">Solicitar Este Servicio</button>
+            </div>
+
+            <div class="card" style="margin-bottom: 0;">
+              <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 6px;">3. Neumáticos y Alineación</h3>
+              <p style="color: var(--color-texto-secundario); font-size: 13px; margin-bottom: 12px;">
+                Alineación computarizada 3D, balanceo dinámico de las 4 ruedas, calibración de presión y rotación periódica.
+              </p>
+              <button type="button" onclick="mostrarSeccion('seccion-solicitar', 'Neumáticos y Alineación')" class="btn btn-outline btn-sm">Solicitar Este Servicio</button>
+            </div>
+
+            <div class="card" style="margin-bottom: 0;">
+              <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 6px;">4. Diagnóstico Computarizado</h3>
+              <p style="color: var(--color-texto-secundario); font-size: 13px; margin-bottom: 12px;">
+                Lectura de códigos de error con escáner automotriz OBD-II, revisión de sensores y apagado de testigo Check Engine.
+              </p>
+              <button type="button" onclick="mostrarSeccion('seccion-solicitar', 'Diagnóstico Computarizado')" class="btn btn-outline btn-sm">Solicitar Este Servicio</button>
+            </div>
+
+            <div class="card" style="margin-bottom: 0;">
+              <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 6px;">5. Mecánica General y Motor</h3>
+              <p style="color: var(--color-texto-secundario); font-size: 13px; margin-bottom: 12px;">
+                Afinamiento de motor, cambio de bujías, banda de distribución, bomba de agua y kit de embrague.
+              </p>
+              <button type="button" onclick="mostrarSeccion('seccion-solicitar', 'Mecánica General y Motor')" class="btn btn-outline btn-sm">Solicitar Este Servicio</button>
+            </div>
+
+            <div class="card" style="margin-bottom: 0;">
+              <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 6px;">6. Suspensión y Dirección</h3>
+              <p style="color: var(--color-texto-secundario); font-size: 13px; margin-bottom: 12px;">
+                Revisión y cambio de amortiguadores, rótulas, terminales de dirección, terminales axiales y bujes.
+              </p>
+              <button type="button" onclick="mostrarSeccion('seccion-solicitar', 'Suspensión y Dirección')" class="btn btn-outline btn-sm">Solicitar Este Servicio</button>
+            </div>
+
+            <div class="card" style="margin-bottom: 0;">
+              <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 6px;">7. Sistema Eléctrico y Batería</h3>
+              <p style="color: var(--color-texto-secundario); font-size: 13px; margin-bottom: 12px;">
+                Diagnóstico de batería, prueba del alternador, motor de arranque, fusibles y circuitos de iluminación.
+              </p>
+              <button type="button" onclick="mostrarSeccion('seccion-solicitar', 'Sistema Eléctrico y Batería')" class="btn btn-outline btn-sm">Solicitar Este Servicio</button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Información del Taller y Horarios -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 30px;">
+          <div class="card" style="margin-bottom: 0;">
+            <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 8px;">Quiénes Somos</h3>
+            <p style="font-size: 13px; color: var(--color-texto-secundario); line-height: 1.6;">
+              AUTONEX es un taller de servicios automotrices enfocado en el mantenimiento integral de vehículos multimarca. Trabajamos con repuestos nuevos y emitimos presupuestos claros antes de realizar cualquier intervención.
+            </p>
+          </div>
+
+          <div class="card" style="margin-bottom: 0;">
+            <h3 style="color: var(--color-primario); font-size: 1.1rem; margin-bottom: 8px;">Horarios de Atención</h3>
+            <ul style="list-style: none; font-size: 13px; color: var(--color-texto-secundario); line-height: 1.8;">
+              <li><strong>Lunes a Viernes:</strong> 08:00 AM - 06:00 PM</li>
+              <li><strong>Sábados:</strong> 08:30 AM - 02:00 PM</li>
+              <li><strong>Domingos y Feriados:</strong> Cerrado</li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- =====================================================================
+           SECCIÓN 2: INICIO DE SESIÓN Y REGISTRO (OCULTO POR DEFECTO)
+           ===================================================================== -->
+      <section id="seccion-login" class="vista-seccion" style="display: none; max-width: 520px; margin: 0 auto;">
+        
+        <div class="card">
+          <div class="card-header" style="justify-content: center; text-align: center;">
+            <h1 class="card-title" style="font-size: 1.3rem;">Acceso a la Plataforma AUTONEX</h1>
+          </div>
+
+          <!-- Pestañas para alternar entre Iniciar Sesión y Registro -->
+          <div class="tabs-nav" style="justify-content: center;">
+            <button type="button" id="tab-btn-login" class="tab-btn active">Iniciar Sesión</button>
+            <button type="button" id="tab-btn-registro" class="tab-btn">Registrar Nuevo Cliente</button>
+          </div>
+
+          <!-- FORMULARIO 1: INICIAR SESIÓN -->
+          <form id="form-login">
+            <div class="form-group">
+              <label for="login-correo">Correo Electrónico:</label>
+              <input type="email" id="login-correo" autocomplete="off" required>
+            </div>
+
+            <div class="form-group">
+              <label for="login-clave">Contraseña:</label>
+              <input type="password" id="login-clave" autocomplete="new-password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top: 15px;">Ingresar a mi Cuenta</button>
+          </form>
+
+          <!-- FORMULARIO 2: REGISTRO DE NUEVO CLIENTE -->
+          <form id="form-registro" style="display: none;">
+            <div class="form-group">
+              <label for="reg-nombre">Nombres y Apellidos Completos:</label>
+              <input type="text" id="reg-nombre" placeholder="Ej. Juan Pérez" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-cedula">Cédula de Identidad (10 dígitos):</label>
+                <input type="text" id="reg-cedula" placeholder="1712345678" maxlength="10" required>
+              </div>
+              <div class="form-group">
+                <label for="reg-telefono">Teléfono / Celular:</label>
+                <input type="tel" id="reg-telefono" placeholder="0991234567" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-correo">Correo Electrónico:</label>
+              <input type="email" id="reg-correo" placeholder="juan.perez@correo.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-clave">Crear Contraseña (mínimo 6 caracteres):</label>
+              <input type="password" id="reg-clave" placeholder="••••••••" minlength="6" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top: 15px;">Crear mi Cuenta de Cliente</button>
+          </form>
+
+        </div>
+
+        <!-- Credenciales de Prueba para Evaluador / Docente -->
+        <div class="card" style="background-color: #EFF6FF; border-color: #BFDBFE;">
+          <h4 style="color: var(--color-primario); font-size: 13px; margin-bottom: 6px;">Cuentas de Prueba Preconfiguradas:</h4>
+          <ul style="font-size: 12px; color: var(--color-texto); line-height: 1.6; padding-left: 18px;">
+            <li><strong>Administrador:</strong> admin@autonex.com / clave: admin123</li>
+            <li><strong>Cliente 1:</strong> carlos.mendoza@email.com / clave: cliente123</li>
+            <li><strong>Cliente 2:</strong> maria.perez@email.com / clave: cliente123</li>
+          </ul>
+        </div>
+
+      </section>
+
+
+      <!-- =====================================================================
+           SECCIÓN 3: FORMULARIO DE SOLICITUD DE MANTENIMIENTO (OCULTO POR DEFECTO)
+           ===================================================================== -->
+      <section id="seccion-solicitar" class="vista-seccion" style="display: none; max-width: 720px; margin: 0 auto;">
+        
+        <div class="card">
+          <div class="card-header">
+            <h1 class="card-title">Formulario de Solicitud de Mantenimiento</h1>
+          </div>
+          <p style="font-size: 13px; color: var(--color-texto-secundario); margin-bottom: 20px;">
+            Complete la siguiente información para agendar la revisión mecánica de su automóvil. Se generará un código de orden para su seguimiento.
+          </p>
+
+          <form id="form-solicitud">
+            
+            <!-- SECCIÓN 1: DATOS DEL CLIENTE -->
+            <fieldset style="border: 1px solid var(--color-borde); border-radius: var(--radio-borde); padding: 15px; margin-bottom: 18px;">
+              <legend style="font-weight: 700; color: var(--color-primario); padding: 0 8px; font-size: 13px;">1. Datos Personales del Propietario</legend>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sol-nombre">Nombre y Apellido *</label>
+                  <input type="text" id="sol-nombre" placeholder="Ej. Carlos Mendoza" required>
+                </div>
+                <div class="form-group">
+                  <label for="sol-cedula">Cédula de Identidad (10 dígitos) *</label>
+                  <input type="text" id="sol-cedula" placeholder="1712345678" maxlength="10" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sol-telefono">Teléfono / Celular *</label>
+                  <input type="tel" id="sol-telefono" placeholder="0998765432" required>
+                </div>
+                <div class="form-group">
+                  <label for="sol-correo">Correo Electrónico *</label>
+                  <input type="email" id="sol-correo" placeholder="cliente@correo.com" required>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- SECCIÓN 2: DATOS DEL VEHÍCULO -->
+            <fieldset style="border: 1px solid var(--color-borde); border-radius: var(--radio-borde); padding: 15px; margin-bottom: 18px;">
+              <legend style="font-weight: 700; color: var(--color-primario); padding: 0 8px; font-size: 13px;">2. Información del Automóvil</legend>
+
+              <!-- Select de vehículo registrado (si el usuario tiene sesión activa) -->
+              <div class="form-group">
+                <label for="sol-vehiculo-select">Seleccionar Vehículo Registrado:</label>
+                <select id="sol-vehiculo-select">
+                  <option value="">-- No hay vehículos registrados --</option>
+                </select>
+              </div>
+
+              <!-- Campos para ingresar vehículo nuevo -->
+              <div id="sol-nuevo-vehiculo-box">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="sol-veh-marca">Marca *</label>
+                    <input type="text" id="sol-veh-marca" placeholder="Ej. Toyota">
+                  </div>
+                  <div class="form-group">
+                    <label for="sol-veh-modelo">Modelo *</label>
+                    <input type="text" id="sol-veh-modelo" placeholder="Ej. Corolla">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="sol-veh-anio">Año de Fabricación *</label>
+                    <input type="number" id="sol-veh-anio" placeholder="Ej. 2021" min="1980" max="2027">
+                  </div>
+                  <div class="form-group">
+                    <label for="sol-veh-placa">Placa Vehicular *</label>
+                    <input type="text" id="sol-veh-placa" placeholder="Ej. PCX-4589" style="text-transform: uppercase;">
+                  </div>
+                  <div class="form-group">
+                    <label for="sol-veh-tipo">Tipo de Carrocería</label>
+                    <select id="sol-veh-tipo">
+                      <option value="Sedán">Sedán</option>
+                      <option value="SUV">SUV</option>
+                      <option value="Camioneta">Camioneta</option>
+                      <option value="Hatchback">Hatchback</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- SECCIÓN 3: SERVICIOS REQUERIDOS -->
+            <fieldset style="border: 1px solid var(--color-borde); border-radius: var(--radio-borde); padding: 15px; margin-bottom: 18px;">
+              <legend style="font-weight: 700; color: var(--color-primario); padding: 0 8px; font-size: 13px;">3. Seleccione los Servicios Requeridos *</legend>
+
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 5px;">
+                <label style="font-weight: normal; font-size: 13px; display: flex; align-items: center; gap: 8px;">
+                  <input type="checkbox" name="servicios" value="Mantenimiento Preventivo"> Mantenimiento Preventivo
+                </label>
+                <label style="font-weight: normal; font-size: 13px; display: flex; align-items: center; gap: 8px;">
+                  <input type="checkbox" name="servicios" value="Servicio de Frenos"> Servicio de Frenos
+                </label>
+                <label style="font-weight: normal; font-size: 13px; display: flex; align-items: center; gap: 8px;">
+                  <input type="checkbox" name="servicios" value="Neumáticos y Alineación"> Neumáticos y Alineación
+                </label>
+                <label style="font-weight: normal; font-size: 13px; display: flex; align-items: center; gap: 8px;">
+                  <input type="checkbox" name="servicios" value="Diagnóstico Computarizado"> Diagnóstico Computarizado
+                </label>
+                <label style="font-weight: normal; font-size: 13px; display: flex; align-items: center; gap: 8px;">
+                  <input type="checkbox" name="servicios" value="Mecánica General y Motor"> Mecánica General y Motor
+                </label>
+                <label style="font-weight: normal; font-size: 13px; display: flex; align-items: center; gap: 8px;">
+                  <input type="checkbox" name="servicios" value="Suspensión y Dirección"> Suspensión y Dirección
+                </label>
+                <label style="font-weight: normal; font-size: 13px; display: flex; align-items: center; gap: 8px;">
+                  <input type="checkbox" name="servicios" value="Sistema Eléctrico y Batería"> Sistema Eléctrico y Batería
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- SECCIÓN 4: DETALLE DEL PROBLEMA Y FECHA -->
+            <fieldset style="border: 1px solid var(--color-borde); border-radius: var(--radio-borde); padding: 15px; margin-bottom: 20px;">
+              <legend style="font-weight: 700; color: var(--color-primario); padding: 0 8px; font-size: 13px;">4. Motivo de la Cita y Fecha</legend>
+
+              <div class="form-group">
+                <label for="sol-fecha">Fecha Deseada para Atención en Taller: *</label>
+                <input type="date" id="sol-fecha" required>
+              </div>
+
+              <div class="form-group">
+                <label for="sol-descripcion">Descripción del Problema o Trabajo Requerido: *</label>
+                <textarea id="sol-descripcion" rows="3" placeholder="Describa el motivo de la cita, ruidos extraños o requerimientos específicos..." required></textarea>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary btn-block" style="padding: 12px; font-size: 15px;">
+              Enviar Solicitud de Mantenimiento
+            </button>
+          </form>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================================================
+           SECCIÓN 4: PORTAL PRIVADO DEL CLIENTE 
+           ===================================================================== -->
+      <section id="seccion-cliente" class="vista-seccion" style="display: none;">
+        
+        <!-- Encabezado de Bienvenida del Cliente -->
+        <div class="card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h1 style="color: var(--color-primario); font-size: 1.5rem; margin-bottom: 4px;">
+              Bienvenido, <span id="cli-nombre-bienvenida">Cliente</span>
+            </h1>
+            <p style="color: var(--color-texto-secundario); font-size: 13px;">
+              Portal personal para gestionar sus automóviles y consultar el estado de sus mantenimientos.
+            </p>
+          </div>
+          <div>
+            <button type="button" onclick="mostrarSeccion('seccion-solicitar')" class="btn btn-primary">+ Solicitar Nuevo Mantenimiento</button>
+          </div>
+        </div>
+
+        <!-- Pestañas del Cliente (Los 4 Apartados) -->
+        <div class="tabs-nav">
+          <button type="button" class="tab-btn active" data-target="tab-vehiculos">1. Mis Vehículos</button>
+          <button type="button" class="tab-btn" data-target="tab-seguimiento">2. Seguimiento de mis Pedidos</button>
+          <button type="button" class="tab-btn" data-target="tab-historial">3. Historial de Mantenimientos</button>
+          <button type="button" class="tab-btn" data-target="tab-perfil">4. Información de Perfil</button>
+        </div>
+
+        <!-- PESTAÑA 1: MIS VEHÍCULOS -->
+        <div id="tab-vehiculos" class="tab-content active">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Automóviles Registrados en su Cuenta</h2>
+            </div>
+            <div id="lista-vehiculos">
+              <!-- Rellenado dinámicamente con JavaScript -->
+            </div>
+          </div>
+
+          <!-- Formulario para agregar un vehículo nuevo -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" style="font-size: 1.05rem;">Registrar un Nuevo Vehículo</h3>
+            </div>
+            <form id="form-nuevo-vehiculo">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="veh-marca">Marca *</label>
+                  <input type="text" id="veh-marca" placeholder="Ej. Toyota" required>
+                </div>
+                <div class="form-group">
+                  <label for="veh-modelo">Modelo *</label>
+                  <input type="text" id="veh-modelo" placeholder="Ej. Yaris" required>
+                </div>
+                <div class="form-group">
+                  <label for="veh-anio">Año *</label>
+                  <input type="number" id="veh-anio" placeholder="Ej. 2022" min="1980" max="2027" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="veh-placa">Placa Vehicular *</label>
+                  <input type="text" id="veh-placa" placeholder="Ej. PBA-1234" style="text-transform: uppercase;" required>
+                </div>
+                <div class="form-group">
+                  <label for="veh-tipo">Carrocería *</label>
+                  <select id="veh-tipo">
+                    <option value="Sedán">Sedán</option>
+                    <option value="SUV">SUV</option>
+                    <option value="Camioneta">Camioneta</option>
+                    <option value="Hatchback">Hatchback</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="veh-color">Color</label>
+                  <input type="text" id="veh-color" placeholder="Ej. Negro, Blanco">
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="margin-top: 5px;">Guardar Vehículo</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- PESTAÑA 2: SEGUIMIENTO DE PEDIDOS -->
+        <div id="tab-seguimiento" class="tab-content">
+          <div class="card-header" style="border:none; padding:0; margin-bottom:15px;">
+            <h2 class="card-title">Progreso en Tiempo Real de sus Servicios</h2>
+          </div>
+          <div id="lista-seguimiento">
+            <!-- Rellenado dinámicamente con JavaScript -->
+          </div>
+        </div>
+
+        <!-- PESTAÑA 3: HISTORIAL DE MANTENIMIENTOS -->
+        <div id="tab-historial" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Registro Histórico de Órdenes de Mantenimiento</h2>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>N° Orden</th>
+                    <th>Fecha</th>
+                    <th>Vehículo</th>
+                    <th>Servicios</th>
+                    <th>Estado</th>
+                    <th>Presupuesto</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-historial-body">
+                  <!-- Rellenado dinámicamente con JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PESTAÑA 4: INFORMACIÓN DE PERFIL -->
+        <div id="tab-perfil" class="tab-content">
+          <div class="card" style="max-width: 600px; margin: 0 auto;">
+            <div class="card-header">
+              <h2 class="card-title">Datos Personales del Cliente</h2>
+            </div>
+            <form id="form-perfil">
+              <div class="form-group">
+                <label for="perfil-nombre">Nombres y Apellidos *</label>
+                <input type="text" id="perfil-nombre" required>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="perfil-cedula">Cédula de Identidad (Solo Lectura)</label>
+                  <input type="text" id="perfil-cedula" readonly disabled style="background-color: #F1F5F9;">
+                </div>
+                <div class="form-group">
+                  <label for="perfil-telefono">Teléfono / Celular *</label>
+                  <input type="tel" id="perfil-telefono" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="perfil-correo">Correo Electrónico (Solo Lectura)</label>
+                <input type="email" id="perfil-correo" readonly disabled style="background-color: #F1F5F9;">
+              </div>
+
+              <div class="form-group">
+                <label for="perfil-clave">Actualizar Contraseña (Opcional):</label>
+                <input type="password" id="perfil-clave" placeholder="Dejar en blanco para mantener la actual" minlength="6">
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Guardar Cambios de Perfil</button>
+            </form>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- =====================================================================
+           SECCIÓN 5: PANEL DE ADMINISTRACIÓN (OCULTO POR DEFECTO)
+           ===================================================================== -->
+      <section id="seccion-admin" class="vista-seccion" style="display: none;">
+        
+        <!-- Encabezado Admin -->
+        <div class="card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h1 style="color: var(--color-primario); font-size: 1.5rem; margin-bottom: 4px;">
+              Consola de Administración - <span id="admin-nombre">Administrador</span>
+            </h1>
+            <p style="color: var(--color-texto-secundario); font-size: 13px;">
+              Control operativo de órdenes de mantenimiento, emisión de presupuestos y gestión de clientes.
+            </p>
+          </div>
+          <div>
+            <button type="button" onclick="abrirModal('modal-nuevo-cliente')" class="btn btn-primary">+ Nuevo Cliente Manual</button>
+          </div>
+        </div>
+
+        <!-- Estadísticas del Taller -->
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Clientes Registrados</div>
+            <div id="stat-clientes" class="stat-number">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Vehículos</div>
+            <div id="stat-vehiculos" class="stat-number">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Órdenes</div>
+            <div id="stat-pedidos" class="stat-number">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Órdenes Pendientes</div>
+            <div id="stat-pendientes" class="stat-number" style="color: var(--color-alerta);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">En Proceso</div>
+            <div id="stat-proceso" class="stat-number" style="color: var(--color-primario);">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Finalizados</div>
+            <div id="stat-finalizados" class="stat-number" style="color: var(--color-exito);">0</div>
+          </div>
+        </div>
+
+        <!-- Pestañas Admin -->
+        <div class="tabs-nav">
+          <button type="button" class="tab-btn active" data-target="tab-admin-pedidos">Gestión de Órdenes & Presupuestos</button>
+          <button type="button" class="tab-btn" data-target="tab-admin-clientes">Directorio de Clientes</button>
+        </div>
+
+        <!-- PESTAÑA 1: GESTIÓN DE ÓRDENES -->
+        <div id="tab-admin-pedidos" class="tab-content active">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Listado General de Órdenes de Servicio</h2>
+              <div style="max-width: 250px;">
+                <input type="text" id="search-pedidos" placeholder="Buscar orden o cliente...">
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>N° Orden</th>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th>Vehículo</th>
+                    <th>Servicios</th>
+                    <th>Estado</th>
+                    <th>Presupuesto</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-pedidos-body">
+                  <!-- Rellenado dinámicamente con JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PESTAÑA 2: GESTIÓN DE CLIENTES -->
+        <div id="tab-admin-clientes" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Listado de Clientes</h2>
+              <div style="max-width: 250px;">
+                <input type="text" id="search-clientes" placeholder="Buscar por nombre, cédula...">
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nombre y Apellido</th>
+                    <th>Cédula</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Vehículos</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-clientes-body">
+                  <!-- Rellenado dinámicamente con JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       VENTANAS MODALES GLOBALES (USADAS EN ADMINISTRACIÓN)
+       ===================================================================== -->
+  
+  <!-- MODAL: CAMBIAR ESTADO DE ORDEN -->
+  <div id="modal-estado-orden" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Actualizar Estado: <span id="modal-estado-id-texto">--</span></h3>
+        <button type="button" class="modal-close" onclick="cerrarModal('modal-estado-orden')">&times;</button>
+      </div>
+      <form id="form-cambiar-estado">
+        <div class="modal-body">
+          <input type="hidden" id="modal-estado-id">
+
+          <div class="form-group">
+            <label for="select-nuevo-estado">Nuevo Estado del Servicio: *</label>
+            <select id="select-nuevo-estado" required>
+              <option value="Pendiente">Pendiente22 (Solicitud Recibida)</option>
+              <option value="En revisión">En revisión (Diagnóstico Inicial)</option>
+              <option value="Aprobado">Aprobado (Presupuesto Confirmado)</option>
+              <option value="En proceso">En proceso (Mecánica en Ejecución)</option>
+              <option value="Finalizado">Finalizado (Trabajo Concluido)</option>
+              <option value="Cancelado">Cancelado</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="modal-estado-notas">Reporte / Observaciones Técnicas del Taller:</label>
+            <textarea id="modal-estado-notas" rows="3" placeholder="Detalle los avances o diagnóstico para el cliente..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="cerrarModal('modal-estado-orden')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Estado</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EMITIR PRESUPUESTO -->
+  <div id="modal-presupuesto" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Presupuesto para Orden: <span id="modal-pres-id-texto">--</span></h3>
+        <button type="button" class="modal-close" onclick="cerrarModal('modal-presupuesto')">&times;</button>
+      </div>
+      <form id="form-emitir-presupuesto">
+        <div class="modal-body">
+          <input type="hidden" id="modal-pres-id">
+          <p style="font-size: 13px; color: var(--color-texto-secundario); margin-bottom: 12px;">
+            Vehículo: <strong id="modal-pres-vehiculo-texto" style="color: var(--color-texto);">--</strong>
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pres-mano-obra">Costo Mano de Obra ($): *</label>
+              <input type="number" id="pres-mano-obra" step="0.01" min="0" required oninput="calcularTotalPresupuesto()">
+            </div>
+            <div class="form-group">
+              <label for="pres-repuestos">Costo Repuestos ($): *</label>
+              <input type="number" id="pres-repuestos" step="0.01" min="0" required oninput="calcularTotalPresupuesto()">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pres-detalle">Detalle de Repuestos y Trabajos Realizados:</label>
+            <textarea id="pres-detalle" rows="2" placeholder="Ej. Cambio de 4 cuartos de aceite 5W-30 y filtro original..."></textarea>
+          </div>
+
+          <div style="background-color: #F8FAFC; border: 1px solid var(--color-borde); padding: 10px; border-radius: var(--radio-borde); text-align: right; margin-top: 10px;">
+            <span style="font-size: 12px; color: var(--color-texto-secundario);">Total Presupuestado: </span>
+            <strong id="pres-total" style="font-size: 1.2rem; color: var(--color-primario);">$0.00</strong>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="cerrarModal('modal-presupuesto')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar y Emitir Presupuesto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NUEVO CLIENTE MANUAL -->
+  <div id="modal-nuevo-cliente" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Registrar Cliente Manual</h3>
+        <button type="button" class="modal-close" onclick="cerrarModal('modal-nuevo-cliente')">&times;</button>
+      </div>
+      <form id="form-admin-nuevo-cliente">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="adm-cli-nombre">Nombre y Apellido *</label>
+            <input type="text" id="adm-cli-nombre" placeholder="Ej. Roberto Gómez" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="adm-cli-cedula">Cédula (10 dígitos) *</label>
+              <input type="text" id="adm-cli-cedula" placeholder="1712345678" maxlength="10" required>
+            </div>
+            <div class="form-group">
+              <label for="adm-cli-telefono">Teléfono *</label>
+              <input type="tel" id="adm-cli-telefono" placeholder="0991234567" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="adm-cli-correo">Correo Electrónico *</label>
+            <input type="email" id="adm-cli-correo" placeholder="cliente@correo.com" required>
+          </div>
+          <div class="form-group">
+            <label for="adm-cli-clave">Contraseña Inicial:</label>
+            <input type="text" id="adm-cli-clave" value="cliente123">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="cerrarModal('modal-nuevo-cliente')">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Crear Cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA GLOBAL -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 AUTONEX Servicios Automotrices. Todos los derechos reservados.</p>
+      <p style="font-size: 12px; margin-top: 4px;">Single Page Application (SPA) • Vanilla HTML5, CSS3 y JavaScript</p>
+    </div>
+  </footer>
+
+  <!-- Carga del archivo JavaScript principal -->
+  <script src="script.js"></script>
+</body>
+</html>
